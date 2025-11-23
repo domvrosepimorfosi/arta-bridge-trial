@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Φάκελος Υπόθεσης – «Του Γιοφυριού της Άρτας»</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card-bg: #ffffff;
+      --accent: #7b1fa2; /* Διατήρηση του ίδιου μωβ χρώματος για συνέπεια */
+      --accent-soft: #e1bee7;
+      --text-main: #222222;
+      --text-muted: #555555;
+      --border: #dddddd;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--accent), #512da8);
+      color: #ffffff;
+      padding: 1.4rem 1rem 1.6rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      text-align: center;
+    }
+
+    header .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    header p {
+      margin: 0.4rem auto 0;
+      font-size: 0.98rem;
+      max-width: 800px;
+    }
+
+    .logo {
+      height: 50px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1.4rem auto 2.4rem;
+      padding: 0 1rem 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
+      padding: 1.3rem 1.1rem 1.3rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(123, 31, 162, 0.08);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      color: #4a148c;
+    }
+
+    .card h3 {
+      margin-top: 1rem;
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+      color: #4527a0;
+    }
+
+    .card p {
+      margin: 0.35rem 0;
+      font-size: 0.96rem;
+      text-align: justify;
+    }
+
+    .cover-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: cover;
+      margin: 0 auto 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #d1c4e9;
+      transition: all 0.2s ease;
+    }
+
+    .step-dot.active {
+      width: 26px;
+      background: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 4px rgba(123, 31, 162, 0.35);
+      transition: background 0.2s ease, transform 0.1s ease,
+        box-shadow 0.1s ease;
+    }
+
+    button.secondary {
+      background: #eeeeee;
+      color: #333333;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    button.small {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 6px rgba(123, 31, 162, 0.35);
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 0.45rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin: 0.25rem 0 0.4rem;
+      min-height: 80px;
+      resize: vertical;
+      text-align: justify;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(123, 31, 162, 0.12);
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin: 0.25rem 0 0.4rem;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus {
+      outline: none;
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(123, 31, 162, 0.12);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 0.4rem;
+    }
+
+    .section-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    @media (min-width: 820px) {
+      .two-column {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    footer {
+      padding: 0.8rem 1rem 1.4rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    #print-summary {
+      display: none;
+      max-width: 800px;
+      margin: 1rem auto;
+      padding: 1rem;
+      font-family: "Times New Roman", Georgia, serif;
+      color: #000000;
+    }
+
+    #print-summary h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    #print-summary h2 {
+      font-size: 1.2rem;
+      margin-top: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    #print-summary h3 {
+      font-size: 1rem;
+      margin-top: 0.6rem;
+      margin-bottom: 0.2rem;
+    }
+
+    #print-summary p {
+      margin: 0.2rem 0;
+      text-align: justify;
+      font-size: 0.95rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+      #print-summary {
+        display: block !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.25rem;
+      }
+      .card {
+        padding: 1.05rem 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="no-print">
+  <div class="title-row">
+    <img src="greek logo.png" alt="Λογότυπο" class="logo">
+    <h1>Φάκελος Υπόθεσης – «Του Γιοφυριού της Άρτας»</h1>
+  </div>
+  <p>
+    Δημοτικό Τραγούδι: Ανάλυση της θυσίας, του τραγικού διλήμματος και του ρόλου της μοίρας.
+  </p>
+  <p><em>A case for Forensics</em></p>
+</header>
+
+<main class="no-print">
+  <div id="stepIndicator" class="step-indicator"></div>
+
+  <section class="card step active">
+    <h2>Βήμα 1: Στοιχεία Ομάδας</h2>
+    <label for="group-name">Όνομα ομάδας / τμήμα:</label>
+    <input type="text" id="group-name" placeholder="Π.χ. Ομάδα Γ – Τμήμα Γ1">
+
+    <label for="group-date">Ημερομηνία:</label>
+    <input type="date" id="group-date">
+
+    <div class="btn-row">
+      <span></span>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <section class="card step">
+    <h2>Βήμα 2: Το Δίλημμα του Πρωτομάστορα</h2>
+    <img src="bridge.png" alt="Το Γιοφύρι της Άρτας" class="cover-image">
+    <p>
+      Πριν εμβαθύνουμε στους στίχους, παρατήρησε την εικόνα και σκέψου τον μύθο.
+      Το χτίσιμο ενός μεγάλου έργου απαιτεί θυσίες; Ποια είναι η πρώτη σου αίσθηση
+      για την πράξη του Πρωτομάστορα;
+    </p>
+
+    <label for="initial-image">Πώς φαντάζεσαι την ψυχολογική κατάσταση του Πρωτομάστορα όταν ακούει το πουλί;</label>
+    <textarea id="initial-image"
+      placeholder="Π.χ. Νιώθει συντριβή και απόγνωση ή κυριαρχεί η φιλοδοξία του να τελειώσει το έργο;..."></textarea>
+
+    <label for="initial-words">Γράψε 3–4 λέξεις / επίθετα που χαρακτηρίζουν την απόφασή του (πριν την ανάλυση):</label>
+    <textarea id="initial-words"
+      placeholder="Π.χ. σκληρή, αναπόφευκτη, τραγική, εγωιστική, ηρωική..."></textarea>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Επόμενο βήμα ➜</button>
+    </div>
+  </section>
+
+  <section class="card step">
+    <h2>Βήμα 3: Κατανόηση πλοκής – Τι συμβαίνει στο ποίημα;</h2>
+    <p>
+      Έχοντας διαβάσει το δημοτικό τραγούδι, προσπάθησε να συνοψίσεις
+      τα γεγονότα που οδηγούν στη θυσία και την κατάληξη του δράματος.
+    </p>
+
+    <label for="summary-text">Περίληψη υπόθεσης (με δικά σου λόγια):</label>
+    <textarea id="summary-text"
+      placeholder="Σε 8–10 γραμμές, εξήγησε το πρόβλημα με το χτίσιμο, την εμφάνιση του πουλιού, το τέχνασμα του Πρωτομάστορα και το τέλος της γυναίκας του."></textarea>
+
+    <label for="key-events">Κύρια γεγονότα / στιγμές-κλειδιά (σε σημεία):</label>
+    <textarea id="key-events"
+      placeholder="• Το ολοήμερο χτίσιμο και το γκρέμισμα&#10;• Η προφητεία του πουλιού&#10;• ..."></textarea>
+
+    <p class="section-note">
+      Αυτά τα στοιχεία είναι απαραίτητα για να κρίνουμε αν ο Πρωτομάστορας
+      ήταν θύμα της μοίρας ή θύτης.
+    </p>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Συλλογή Στοιχείων ➜</button>
+    </div>
+  </section>
+
+  <section class="card step">
+    <h2>Βήμα 4: Ο Πρωτομάστορας – Τραγικό Πρόσωπο ή Δολοφόνος;</h2>
+    <p>
+      Τώρα θα λειτουργήσεις σαν ερευνητής/τρια: συγκέντρωσε στοιχεία
+      που δείχνουν τον Πρωτομάστορα ως τραγικό πρόσωπο που υποφέρει,
+      και στοιχεία που τον δείχνουν ως σκληρό και δόλιο.
+    </p>
+
+    <div class="two-column">
+      <div>
+        <h3>Α. Στοιχεία τραγικότητας / Ανάγκης</h3>
+        <p class="muted">
+          Σημείωσε στίχους ή αντιδράσεις που δείχνουν ότι ο Πρωτομάστορας
+          πονάει, ότι δεν έχει επιλογή ή ότι πιέζεται από ανώτερες δυνάμεις.
+        </p>
+        <label for="tragic-evidence">Τεκμήρια (με σύντομες αναφορές):</label>
+        <textarea id="tragic-evidence"
+          placeholder="Π.χ. «Τ' άκουσ' ο πρωτομάστορας και του θανάτου πέφτει», η πίεση της κοινότητας για το έργο..."></textarea>
+      </div>
+
+      <div>
+        <h3>Β. Στοιχεία δόλου / Σκληρότητας</h3>
+        <p class="muted">
+          Σημείωσε στίχους ή πράξεις που δείχνουν ότι λειτούργησε με δόλο,
+          ψέμα και σκληρότητα απέναντι στη γυναίκα του.
+        </p>
+        <label for="deceit-evidence">Τεκμήρια (με σύντομες αναφορές):</label>
+        <textarea id="deceit-evidence"
+          placeholder="Π.χ. Το μήνυμα που στέλνει με το αηδόνι (αλλαγή εντολής;), το ψέμα για το δαχτυλίδι για να την κατεβάσει στο πηγάδι..."></textarea>
+      </div>
+    </div>
+
+    <label for="context-notes">Ο ρόλος του υπερφυσικού και της κοινωνίας:</label>
+    <textarea id="context-notes"
+      placeholder="Π.χ. Πώς επηρεάζει η λαϊκή πίστη στα στοιχειά; Πόσο σημαντικό ήταν το γεφύρι για την επιβίωση της πόλης;"></textarea>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button type="button" data-next>Κατηγορία &amp; Υπεράσπιση ➜</button>
+    </div>
+  </section>
+
+  <section class="card step">
+    <h2>Βήμα 5: Κατηγορία &amp; Υπεράσπιση (Πρωτομάστορας)</h2>
+    <p>
+      Συνθέστε τον <strong>Φάκελο Κατηγορίας</strong> (ενοχή για τον θάνατο)
+      και τον <strong>Φάκελο Υπεράσπισης</strong> (θυσία για το κοινό καλό)
+      για τον Πρωτομάστορα.
+    </p>
+
+    <div class="two-column">
+      <div>
+        <h3>Φάκελος Κατηγορίας</h3>
+        <p class="muted">
+          Γιατί πρέπει να θεωρηθεί ένοχος για στυγερό έγκλημα;
+        </p>
+
+        <label for="charges-main">Κύριες κατηγορίες:</label>
+        <textarea id="charges-main"
+          placeholder="Π.χ. Προέταξε τη φιλοδοξία του έναντι της ανθρώπινης ζωής, εξαπάτησε τη σύζυγό του, εκμεταλλεύτηκε την αγάπη της..."></textarea>
+
+        <label for="charges-evidence">Κύρια τεκμήρια (από το κείμενο):</label>
+        <textarea id="charges-evidence"
+          placeholder="Σημείωσε το τέχνασμα με το δαχτυλίδι, τη στιγμή του χτισίματος."></textarea>
+
+        <label for="charges-notes">Σχόλια ομάδας Κατηγορίας:</label>
+        <textarea id="charges-notes"
+          placeholder="Π.χ. Η ανθρώπινη ζωή είναι υπέρτατη αξία και κανένα έργο δεν τη δικαιολογεί."></textarea>
+      </div>
+
+      <div>
+        <h3>Φάκελος Υπεράσπισης</h3>
+        <p class="muted">
+          Πώς μπορεί να δικαιολογηθεί η πράξη του ως τραγική ανάγκη;
+        </p>
+
+        <label for="defense-main">Κύρια επιχειρήματα υπεράσπισης:</label>
+        <textarea id="defense-main"
+          placeholder="Π.χ. Δεν ήταν προσωπική επιλογή αλλά εντολή της Μοίρας, υπέφερε και ο ίδιος, το γεφύρι έπρεπε να γίνει για το καλό όλων..."></textarea>
+
+        <label for="defense-evidence">Κύρια τεκμήρια (από το κείμενο):</label>
+        <textarea id="defense-evidence"
+          placeholder="Σημείωσε τη συντριβή του όταν άκουσε το πουλί, το γεγονός ότι θυσίασε ό,τι πολυτιμότερο είχε."></textarea>
+
+        <label for="defense-notes">Σχόλια ομάδας Υπεράσπισης:</label>
+        <textarea id="defense-notes"
+          placeholder="Π.χ. Είναι ένα θύμα ανώτερων δυνάμεων, ένας τραγικός ήρωας που θυσιάζεται ψυχικά."></textarea>
+      </div>
+    </div>
+
+    <p class="section-note">
+      Ετοιμαστείτε για την «ακρόαση» στην τάξη χρησιμοποιώντας αυτά τα επιχειρήματα.
+    </p>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <div style="display:flex; gap:0.5rem;">
+        <button class="small secondary" type="button" onclick="printCaseFile()">🖨️ Εκτύπωση φακέλου υπόθεσης</button>
+        <button type="button" data-next>Πόρισμα Επιτροπής ➜</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card step">
+    <h2>Βήμα 6: Πόρισμα Επιτροπής &amp; Αναστοχασμός</h2>
+    <p>
+      Γράψε το τελικό πόρισμα. Η γυναίκα του Πρωτομάστορα μετατρέπεται από θύμα
+      σε προστάτιδα (με την αλλαγή της κατάρας σε ευχή). Ο Πρωτομάστορας δικαιώνεται ή καταδικάζεται;
+    </p>
+
+    <label for="verdict-positives">Στοιχεία που ελαφρύνουν τη θέση του:</label>
+    <textarea id="verdict-positives"
+      placeholder="Π.χ. Η βαριά μοίρα, η αίσθηση καθήκοντος, ο προσωπικός του πόνος..."></textarea>
+
+    <label for="verdict-negatives">Στοιχεία που επιβαρύνουν τη θέση του:</label>
+    <textarea id="verdict-negatives"
+      placeholder="Π.χ. Η χρήση δόλου, η προτεραιότητα του έργου έναντι της ζωής..."></textarea>
+
+    <label for="verdict-final">Τελικό πόρισμα Επιτροπής (10–15 σειρές):</label>
+    <textarea id="verdict-final"
+      placeholder="Διατύπωσε την τελική κρίση. Ήταν μια αναγκαία θυσία για το κοινό καλό ή ένα στυγερό έγκλημα; Ποιος είναι ο ρόλος της γυναίκας στο τέλος;"></textarea>
+
+    <label for="reflection-change">Πώς άλλαξε η άποψή σου για το ποίημα μετά την έρευνα;</label>
+    <textarea id="reflection-change"
+      placeholder="Σύγκρινε την αρχική σου εντύπωση με τα τελικά συμπεράσματα."></textarea>
+
+    <div class="btn-row">
+      <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+      <button class="small" type="button" onclick="printFinalReport()">🖨️ Εκτύπωση τελικού πορίσματος</button>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+</footer>
+
+<div id="print-summary"></div>
+
+<script>
+  // --- Βοηθητικές συναρτήσεις ---
+  function escapeHtml(text) {
+    return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatTextArea(id) {
+    const el = document.getElementById(id);
+    if (!el) return "";
+    const value = el.value.trim();
+    if (!value) return "";
+    return escapeHtml(value).replace(/\n/g, "<br>");
+  }
+
+  function getInputValue(id) {
+    const el = document.getElementById(id);
+    if (!el) return "";
+    return el.value.trim();
+  }
+
+  function formatDateDMY(value) {
+    if (!value) return "";
+    const parts = value.split("-");
+    if (parts.length !== 3) return "";
+    const [y, m, d] = parts;
+    if (!y || !m || !d) return "";
+    return d + "-" + m + "-" + y;
+  }
+
+  // --- Πλοήγηση βημάτων ---
+  document.addEventListener("DOMContentLoaded", () => {
+    const steps = Array.from(document.querySelectorAll(".step"));
+    const stepIndicator = document.getElementById("stepIndicator");
+    let currentStep = 0;
+
+    function buildStepDots() {
+      stepIndicator.innerHTML = "";
+      steps.forEach((_, idx) => {
+        const dot = document.createElement("div");
+        dot.className = "step-dot" + (idx === 0 ? " active" : "");
+        stepIndicator.appendChild(dot);
+      });
+    }
+
+    function updateStepDots() {
+      const dots = stepIndicator.querySelectorAll(".step-dot");
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentStep);
+      });
+    }
+
+    function showStep(index) {
+      if (index < 0 || index >= steps.length) return;
+      steps.forEach((step, i) => {
+        step.classList.toggle("active", i === index);
+      });
+      currentStep = index;
+      updateStepDots();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-next]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (currentStep < steps.length - 1) {
+          showStep(currentStep + 1);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-prev]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (currentStep > 0) {
+          showStep(currentStep - 1);
+        }
+      });
+    });
+
+    buildStepDots();
+    showStep(0);
+  });
+
+  // --- Εκτύπωση: Φάκελος υπόθεσης (Βήματα 1–5) ---
+  function printCaseFile() {
+    const container = document.getElementById("print-summary");
+    if (!container) return;
+
+    let html = "";
+    html += "<h1>Φάκελος Υπόθεσης – «Του Γιοφυριού της Άρτας»</h1>";
+    html += "<p><strong>Δημοτικό Τραγούδι – Νεοελληνική Λογοτεχνία</strong></p>";
+
+    const groupNameRaw = getInputValue("group-name");
+    const groupDateRaw = getInputValue("group-date");
+    const groupName = groupNameRaw ? escapeHtml(groupNameRaw) : "";
+    const groupDate = formatDateDMY(groupDateRaw);
+
+    if (groupName || groupDate) {
+      html += "<p>";
+      if (groupName) {
+        html += "<strong>Ομάδα:</strong> " + groupName;
+      }
+      if (groupDate) {
+        if (groupName) html += " &nbsp; ";
+        html += "<strong>Ημερομηνία:</strong> " + groupDate;
+      }
+      html += "</p>";
+    }
+
+    // Α. Πρώτη εικόνα
+    const initialImg = formatTextArea("initial-image");
+    const initialWords = formatTextArea("initial-words");
+    if (initialImg || initialWords) {
+      html += "<h2>Α. Το Δίλημμα του Πρωτομάστορα (Πρώτη Εικόνα)</h2>";
+      if (initialImg) {
+        html += "<h3>Ψυχολογική κατάσταση</h3><p>" + initialImg + "</p>";
+      }
+      if (initialWords) {
+        html += "<h3>Λέξεις / Χαρακτηρισμός απόφασης</h3><p>" + initialWords + "</p>";
+      }
+    }
+
+    // Β. Κατανόηση πλοκής
+    const summary = formatTextArea("summary-text");
+    const events = formatTextArea("key-events");
+    if (summary || events) {
+      html += "<h2>Β. Κατανόηση πλοκής</h2>";
+      if (summary) {
+        html += "<h3>Περίληψη</h3><p>" + summary + "</p>";
+      }
+      if (events) {
+        html += "<h3>Κύρια γεγονότα</h3><p>" + events + "</p>";
+      }
+    }
+
+    // Γ. Στοιχεία για τον Πρωτομάστορα
+    const tragic = formatTextArea("tragic-evidence");
+    const deceit = formatTextArea("deceit-evidence");
+    const context = formatTextArea("context-notes");
+    if (tragic || deceit || context) {
+      html += "<h2>Γ. Στοιχεία για τον Πρωτομάστορα</h2>";
+      if (tragic) {
+        html += "<h3>Στοιχεία τραγικότητας / Ανάγκης</h3><p>" + tragic + "</p>";
+      }
+      if (deceit) {
+        html += "<h3>Στοιχεία δόλου / Σκληρότητας</h3><p>" + deceit + "</p>";
+      }
+      if (context) {
+        html += "<h3>Ρόλος υπερφυσικού / Κοινωνίας</h3><p>" + context + "</p>";
+      }
+    }
+
+    // Δ. Φάκελος Κατηγορίας
+    const cMain = formatTextArea("charges-main");
+    const cEv = formatTextArea("charges-evidence");
+    const cNotes = formatTextArea("charges-notes");
+    if (cMain || cEv || cNotes) {
+      html += "<h2>Δ. Φάκελος Κατηγορίας</h2>";
+      if (cMain) {
+        html += "<h3>Κύριες κατηγορίες</h3><p>" + cMain + "</p>";
+      }
+      if (cEv) {
+        html += "<h3>Κύρια τεκμήρια</h3><p>" + cEv + "</p>";
+      }
+      if (cNotes) {
+        html += "<h3>Σχόλια</h3><p>" + cNotes + "</p>";
+      }
+    }
+
+    // Ε. Φάκελος Υπεράσπισης
+    const dMain = formatTextArea("defense-main");
+    const dEv = formatTextArea("defense-evidence");
+    const dNotes = formatTextArea("defense-notes");
+    if (dMain || dEv || dNotes) {
+      html += "<h2>Ε. Φάκελος Υπεράσπισης</h2>";
+      if (dMain) {
+        html += "<h3>Κύρια επιχειρήματα</h3><p>" + dMain + "</p>";
+      }
+      if (dEv) {
+        html += "<h3>Κύρια τεκμήρια</h3><p>" + dEv + "</p>";
+      }
+      if (dNotes) {
+        html += "<h3>Σχόλια</h3><p>" + dNotes + "</p>";
+      }
+    }
+
+    if (!html) {
+      html = "<p>Δεν έχουν καταγραφεί ακόμη στοιχεία για τον φάκελο.</p>";
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+
+  // --- Εκτύπωση: Τελικό πόρισμα (Βήμα 6) ---
+  function printFinalReport() {
+    const container = document.getElementById("print-summary");
+    if (!container) return;
+
+    let html = "";
+    html += "<h1>Πόρισμα Επιτροπής – «Του Γιοφυριού της Άρτας»</h1>";
+    html += "<p><strong>Δημοτικό Τραγούδι – Νεοελληνική Λογοτεχνία</strong></p>";
+
+    const groupNameRaw = getInputValue("group-name");
+    const groupDateRaw = getInputValue("group-date");
+    const groupName = groupNameRaw ? escapeHtml(groupNameRaw) : "";
+    const groupDate = formatDateDMY(groupDateRaw);
+
+    if (groupName || groupDate) {
+      html += "<p>";
+      if (groupName) {
+        html += "<strong>Ομάδα:</strong> " + groupName;
+      }
+      if (groupDate) {
+        if (groupName) html += " &nbsp; ";
+        html += "<strong>Ημερομηνία:</strong> " + groupDate;
+      }
+      html += "</p>";
+    }
+
+    const pos = formatTextArea("verdict-positives");
+    const neg = formatTextArea("verdict-negatives");
+    const fin = formatTextArea("verdict-final");
+    const refl = formatTextArea("reflection-change");
+
+    if (pos) {
+      html += "<h2>Στοιχεία που ελαφρύνουν τη θέση του</h2><p>" + pos + "</p>";
+    }
+    if (neg) {
+      html += "<h2>Στοιχεία που επιβαρύνουν τη θέση του</h2><p>" + neg + "</p>";
+    }
+    if (fin) {
+      html += "<h2>Τελικό πόρισμα Επιτροπής</h2><p>" + fin + "</p>";
+    }
+    if (refl) {
+      html += "<h2>Αναστοχασμός – Αλλαγή άποψης</h2><p>" + refl + "</p>";
+    }
+
+    if (!pos && !neg && !fin && !refl) {
+      html += "<p>Δεν έχει συμπληρωθεί ακόμη το τελικό πόρισμα.</p>";
+    }
+
+    container.innerHTML = html;
+    window.print();
+  }
+</script>
+</body>
+</html>
